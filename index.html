@@ -142,6 +142,7 @@
     .detail-story { font-size: 16px; line-height: 1.65; margin-bottom: 16px; max-width: 600px; }
     .detail-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
     .detail-close { float: right; }
+    #detail { scroll-margin-top: 100px; margin-bottom: 28px; }
 
     .quiz-opt { display: block; width: 100%; text-align: left; padding: 14px 18px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: white; cursor: pointer; font-size: 15px; margin-bottom: 10px; font-family: var(--font-body); color: var(--ink); transition: all 0.15s; }
     .quiz-opt:hover { border-color: var(--accent); background: var(--bg-coral); }
@@ -346,9 +347,9 @@
       </button>
     </div>
 
+    <div id="detail" class="panel"></div>
     <div id="pet-grid" class="pet-grid"></div>
     <div id="empty" class="empty">No favorites yet. Heart a few pets and they'll appear here.</div>
-    <div id="detail" class="panel"></div>
     <div id="quiz" class="panel"></div>
   </div>
 </section>
