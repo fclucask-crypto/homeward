@@ -142,6 +142,7 @@
     .detail-story { font-size: 16px; line-height: 1.65; margin-bottom: 16px; max-width: 600px; }
     .detail-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
     .detail-close { float: right; }
+    #detail { scroll-margin-top: 100px; margin-bottom: 28px; }
 
     .quiz-opt { display: block; width: 100%; text-align: left; padding: 14px 18px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: white; cursor: pointer; font-size: 15px; margin-bottom: 10px; font-family: var(--font-body); color: var(--ink); transition: all 0.15s; }
     .quiz-opt:hover { border-color: var(--accent); background: var(--bg-coral); }
@@ -346,9 +347,9 @@
       </button>
     </div>
 
+    <div id="detail" class="panel"></div>
     <div id="pet-grid" class="pet-grid"></div>
     <div id="empty" class="empty">No favorites yet. Heart a few pets and they'll appear here.</div>
-    <div id="detail" class="panel"></div>
     <div id="quiz" class="panel"></div>
   </div>
 </section>
@@ -625,6 +626,19 @@
     `).join('');
   }
 
+  // The adoption application lives in Tally. The pet and shelter ride along in the link,
+  // so they show up in the Google Sheet next to each application (Tally "hidden fields").
+  const APPLY_FORM = 'https://tally.so/r/rDaDr2';
+  const DEFAULT_SHELTER = 'Brooklyn Animal Rescue';
+  function applyUrl(p){
+    const params = new URLSearchParams({
+      pet: p.name,
+      pet_id: String(p.id),
+      shelter: p.shelter || DEFAULT_SHELTER
+    });
+    return APPLY_FORM + '?' + params.toString();
+  }
+
   function showDetail(p){
     detail.innerHTML = `
       <div class="detail-grid">
@@ -635,7 +649,7 @@
         <div>
           <button class="btn btn-ghost btn-sm detail-close" id="close-detail">Close</button>
           <h2 class="detail-name">${p.name}</h2>
-          <p class="detail-meta">${p.breed} · ${p.age} · ${p.size} · Brooklyn Animal Rescue</p>
+          <p class="detail-meta">${p.breed} · ${p.age} · ${p.size} · ${p.shelter || DEFAULT_SHELTER}</p>
           ${p.urgent ? `<div class="urgent-banner"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg><span>${p.urgent}</span></div>` : ''}
           <p class="detail-story">${p.story}</p>
           <dl class="intake-info">
@@ -645,7 +659,7 @@
           </dl>
           <div class="pet-tags" style="margin-bottom: 18px;">${p.traits.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
           <div class="detail-actions">
-            <button class="btn btn-primary">Apply to adopt</button>
+            <a class="btn btn-primary" href="${applyUrl(p)}" target="_blank" rel="noopener">Apply to adopt</a>
             <button class="btn btn-ghost">Schedule a visit</button>
             <button class="btn btn-ghost" data-fav-detail="${p.id}">${favs.has(p.id) ? 'Remove from favorites' : 'Add to favorites'}</button>
           </div>
