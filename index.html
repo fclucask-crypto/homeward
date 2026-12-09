@@ -625,6 +625,14 @@
     `).join('');
   }
 
+  // Opens the shared Tally application, already filled in for this pet.
+  const APPLY_FORM = 'https://tally.so/r/rDaDr2';
+  const DEFAULT_SHELTER = 'Brooklyn Animal Rescue';
+  function applyUrl(p){
+    const q = new URLSearchParams({pet: p.name, pet_id: p.id, shelter: p.shelter || DEFAULT_SHELTER});
+    return APPLY_FORM + '?' + q.toString();
+  }
+
   function showDetail(p){
     detail.innerHTML = `
       <div class="detail-grid">
@@ -635,7 +643,7 @@
         <div>
           <button class="btn btn-ghost btn-sm detail-close" id="close-detail">Close</button>
           <h2 class="detail-name">${p.name}</h2>
-          <p class="detail-meta">${p.breed} · ${p.age} · ${p.size} · Brooklyn Animal Rescue</p>
+          <p class="detail-meta">${p.breed} · ${p.age} · ${p.size} · ${p.shelter || DEFAULT_SHELTER}</p>
           ${p.urgent ? `<div class="urgent-banner"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg><span>${p.urgent}</span></div>` : ''}
           <p class="detail-story">${p.story}</p>
           <dl class="intake-info">
@@ -645,7 +653,7 @@
           </dl>
           <div class="pet-tags" style="margin-bottom: 18px;">${p.traits.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
           <div class="detail-actions">
-            <button class="btn btn-primary">Apply to adopt</button>
+            <a class="btn btn-primary" href="${applyUrl(p)}" target="_blank" rel="noopener">Apply to adopt</a>
             <button class="btn btn-ghost">Schedule a visit</button>
             <button class="btn btn-ghost" data-fav-detail="${p.id}">${favs.has(p.id) ? 'Remove from favorites' : 'Add to favorites'}</button>
           </div>
